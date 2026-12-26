@@ -936,22 +936,40 @@ async function getDeviceModel() {
 }
 async function autoSaveIp(ipData, deviceModel) {
   if (!ipData || ipData.error) return;
+
   try {
-    const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/visitors', 10000, {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        ip_address: ipData.headline,
-        device_type: readDevice().headline,
-        device_model: deviceModel,
-        location_approx: ipData.location
-      })
-    });
-    if (!res.ok) throw new Error(res.status + ' ' + await res.text());
+    let visitorId = localStorage.getItem('visitor_id');
+
+    if (!visitorId) {
+      visitorId = crypto.randomUUID();
+      localStorage.setItem('visitor_id', visitorId);
+    }
+
+    const res = await fetchWithTimeout(
+      SUPABASE_URL + '/rest/v1/visitors?on_conflict=visitor_id',
+      10000,
+      {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+          visitor_id: visitorId,
+          ip_address: ipData.headline,
+          device_type: readDevice().headline,
+          device_model: deviceModel,
+          location_approx: ipData.location,
+          last_seen: new Date().toISOString()
+        })
+      }
+    );
+
+    if (!res.ok) {
+      throw new Error(res.status + ' ' + await res.text());
+    }
+
   } catch (error) {
     console.error('Auto-save error:', error);
   }
