@@ -1,3 +1,4 @@
+```
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,6 +74,14 @@
 
   /* Tabs */
 
+  .tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 
   .tab-btn {
@@ -94,6 +103,48 @@
     border-color: var(--brass);
     color: var(--ink);
     font-weight: 600;
+  }
+
+  .refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--brass);
+    background: var(--ink-2);
+    border: 1px solid var(--brass-dim);
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .refresh-btn:hover:not(:disabled) {
+    background: var(--brass);
+    border-color: var(--brass);
+    color: var(--ink);
+  }
+
+  .refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .refresh-icon {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+
+  .refresh-btn.spinning .refresh-icon {
+    animation: spin-refresh 0.7s linear infinite;
+  }
+
+  @keyframes spin-refresh {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
   }
 
   /* Panel card (reused for each tool) */
@@ -272,7 +323,7 @@
 
   :focus-visible { outline: 1px solid var(--brass); outline-offset: 3px; }
 
-  /* ---------- Entry gate ---------- */
+  /* ---------- Entry gate (MODAL BLACK, GOLD & TRANSPARENT) ---------- */
 
   body.gate-open { overflow: hidden; }
 
@@ -284,7 +335,9 @@
     align-items: center;
     justify-content: center;
     padding: 28px;
-    background: var(--ink);
+    background: rgba(10, 13, 18, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     transition: opacity 0.4s ease, visibility 0.4s ease;
   }
 
@@ -295,58 +348,97 @@
   }
 
   .gate-card {
-    max-width: 420px;
+    max-width: 460px;
     width: 100%;
     text-align: center;
-    border: 1px solid var(--rule);
-    background: var(--ink-2);
-    border-radius: 2px;
+    border: 1px solid rgba(198, 164, 97, 0.65);
+    background: rgba(10, 13, 18, 0.78);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7),
+                inset 0 0 25px rgba(198, 164, 97, 0.12);
+    border-radius: 4px;
     padding: 44px 34px 34px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: relative;
   }
+
+  .gate-card::before, .gate-card::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--brass);
+  }
+  .gate-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+  .gate-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
 
   .gate-mark {
     font-family: 'Fraunces', serif;
-    font-size: 18px;
-    letter-spacing: 0.04em;
-    color: var(--parchment-dim);
-    margin-bottom: 26px;
+    font-size: 19px;
+    letter-spacing: 0.05em;
+    color: var(--brass);
+    margin-bottom: 24px;
+    text-transform: uppercase;
   }
 
-  .gate-mark em { font-style: italic; color: var(--brass); }
+  .gate-mark em { font-style: italic; color: var(--brass-bright); font-weight: 600; }
 
   .gate-card h2 {
-    font-size: 34px;
+    font-size: 36px;
+    color: var(--parchment);
+    letter-spacing: 0.02em;
+    font-weight: 500;
+    margin-bottom: 12px;
   }
 
   .gate-sub {
-    margin-top: 12px;
     color: var(--parchment-dim);
-    font-size: 17px;
+    font-size: 16.5px;
     line-height: 1.5;
+    margin-bottom: 28px;
   }
 
   .gate-enter {
-    margin-top: 30px;
     background: var(--brass);
-    border: none;
+    border: 1px solid var(--brass-bright);
     color: var(--ink);
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
     font-size: 15px;
-    letter-spacing: 0.06em;
-    padding: 13px 48px;
+    letter-spacing: 0.08em;
+    padding: 12px 54px;
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.2s ease;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(198, 164, 97, 0.3);
   }
 
-  .gate-enter:hover { background: var(--brass-bright); }
+  .gate-enter:hover:not(:disabled) {
+    background: var(--brass-bright);
+    box-shadow: 0 6px 20px rgba(232, 201, 131, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .gate-enter:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 
   .gate-fine {
-    margin-top: 22px;
-    font-size: 13px;
-    line-height: 1.7;
+    margin-top: 24px;
+    font-size: 9.5px;
+    line-height: 1.5;
     color: var(--slate);
+    border-top: 1px solid rgba(198, 164, 97, 0.2);
+    padding-top: 18px;
+  }
+
+  .gate-year {
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--brass-dim);
   }
 </style>
 </head>
@@ -358,6 +450,12 @@
     <h2>Welcome.</h2>
     <p class="gate-sub">A refined reading of location and personal network identity.</p>
     <button class="gate-enter" id="gateEnterBtn" type="button">ENTER</button>
+    <p class="gate-fine">
+      By entering, you agree that we will record your IP address, device
+      type, and approximate location. This information is held in strict
+      confidence.
+    </p>
+    <div class="gate-year">2026</div>
   </div>
 </div>
 
@@ -383,10 +481,19 @@
 
     <div class="board">
       <div>
-        <div class="tabs" role="tablist" aria-label="Choose a reading">
-          <button class="tab-btn" data-tool="ip" role="tab" aria-selected="true">Extract IP</button>
-          <button class="tab-btn" data-tool="device" role="tab" aria-selected="false">Device &amp; Browser</button>
-          <button class="tab-btn" data-tool="network" role="tab" aria-selected="false">Connection Status</button>
+        <div class="tabs-bar">
+          <div class="tabs" role="tablist" aria-label="Choose a reading">
+            <button class="tab-btn" data-tool="ip" role="tab" aria-selected="true">Extract IP</button>
+            <button class="tab-btn" data-tool="device" role="tab" aria-selected="false">Device &amp; Browser</button>
+            <button class="tab-btn" data-tool="network" role="tab" aria-selected="false">Connection Status</button>
+          </div>
+          <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh current reading">
+            <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+              <polyline points="21 3 21 9 15 9"/>
+            </svg>
+            <span>Refresh</span>
+          </button>
         </div>
 
         <div class="card">
@@ -424,6 +531,12 @@
         <span class="toggle"></span>
       </summary>
       <div class="body">
+        <p>
+          A public IP address tells a website which network you connected through —
+          typically your internet provider — and a rough region, usually a city or
+          metro area at best. It does not carry your name, your exact street address,
+          or your identity on its own.
+        </p>
         <p>
           What it can do, especially when combined with other signals like cookies,
           account logins, or device fingerprints, is help narrow down who a visitor
@@ -638,15 +751,17 @@ window.addEventListener('load', initGlobe);
 
 /* ---------------- Tools ---------------- */
 
-const SUPABASE_URL = "https://kfhjilnubqvpvhjvevst.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ow_HWq4APETVdnX48A7RrQ_3HnxUOcC";
+const SUPABASE_URL = "...";
+const SUPABASE_KEY = "...";
 
 const panelBody = document.getElementById('panelBody');
 const panelLabel = document.getElementById('panelLabel');
 const panelHeadline = document.getElementById('panelHeadline');
-const toolSeal = document.getElementById('toolSeal');
 const tabButtons = document.querySelectorAll('.tab-btn');
+const toolSeal = document.getElementById('toolSeal');
+const refreshBtn = document.getElementById('refreshBtn');
 const cache = {};
+let activeTool = 'ip';
 
 function fetchWithTimeout(url, ms, options) {
   const controller = new AbortController();
@@ -754,7 +869,8 @@ function readNetwork() {
 
 const readers = { ip: readIp, device: async () => readDevice(), network: async () => readNetwork() };
 
-async function loadTool(name) {
+async function loadTool(name, forceRefresh) {
+  activeTool = name;
   tabButtons.forEach(function (btn) {
     btn.setAttribute('aria-selected', btn.dataset.tool === name ? 'true' : 'false');
   });
@@ -762,6 +878,7 @@ async function loadTool(name) {
   panelBody.classList.remove('ready');
   await new Promise(function (resolve) { setTimeout(resolve, 150); });
 
+  if (forceRefresh) delete cache[name];
   const data = cache[name] || await readers[name]();
   cache[name] = data;
 
@@ -790,6 +907,17 @@ tabButtons.forEach(function (btn) {
   btn.addEventListener('click', function () { loadTool(btn.dataset.tool); });
 });
 
+refreshBtn.addEventListener('click', async function () {
+  refreshBtn.disabled = true;
+  refreshBtn.classList.add('spinning');
+  try {
+    await loadTool(activeTool, true);
+  } finally {
+    refreshBtn.classList.remove('spinning');
+    refreshBtn.disabled = false;
+  }
+});
+
 async function autoSaveIp(ipData) {
   if (!ipData || ipData.error) return;
   try {
@@ -816,13 +944,20 @@ const gateScreen = document.getElementById('gateScreen');
 const gateEnterBtn = document.getElementById('gateEnterBtn');
 
 gateEnterBtn.addEventListener('click', async function () {
-  gateScreen.classList.add('hidden');
-  document.body.classList.remove('gate-open');
+  gateEnterBtn.disabled = true;
 
-  const ipData = await loadTool('ip');
-  await autoSaveIp(ipData);
+  try {
+    const ipData = await loadTool('ip');
+    await autoSaveIp(ipData);
+
+    gateScreen.classList.add('hidden');
+    document.body.classList.remove('gate-open');
+  } catch (error) {
+    gateEnterBtn.disabled = false;
+  }
 });
 </script>
 
 </body>
 </html>
+```
