@@ -911,7 +911,29 @@ refreshBtn.addEventListener('click', async function () {
     refreshBtn.disabled = false;
   }
 });
+async function getDeviceModel() {
+  const ua = navigator.userAgent;
 
+  if (/Android/i.test(ua)) {
+    try {
+      if (navigator.userAgentData?.getHighEntropyValues) {
+        const info = await navigator.userAgentData.getHighEntropyValues([
+          "model"
+        ]);
+
+        if (info.model) return info.model;
+      }
+    } catch (error) {}
+
+    return "Android - Model unavailable";
+  }
+
+  if (/iPhone/i.test(ua)) return "iPhone - Model unavailable";
+  if (/iPad/i.test(ua)) return "iPad - Model unavailable";
+  if (/Windows|Macintosh|Linux/i.test(ua)) return "PC";
+
+  return "Unknown";
+}
 async function autoSaveIp(ipData) {
   if (!ipData || ipData.error) return;
   try {
@@ -925,6 +947,7 @@ async function autoSaveIp(ipData) {
       body: JSON.stringify({
         ip_address: ipData.headline,
         device_type: readDevice().headline,
+        device_model: await getDeviceModel(),
         location_approx: ipData.location
       })
     });
