@@ -897,11 +897,15 @@ async function loadTool(name, forceRefresh) {
   panelBody.classList.add('ready');
   return data;
 }
-
 tabButtons.forEach(function (btn) {
-  btn.addEventListener('click', function () { loadTool(btn.dataset.tool); });
+  btn.addEventListener('click', function () {
+    if (btn.dataset.tool === 'ip') {
+      window.location.href = 'ip.html';
+      return;
+    }
+    loadTool(btn.dataset.tool);
+  });
 });
-
 refreshBtn.addEventListener('click', async function () {
   refreshBtn.disabled = true;
   refreshBtn.classList.add('spinning');
