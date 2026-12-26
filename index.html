@@ -934,7 +934,7 @@ async function getDeviceModel() {
 
   return "Unknown";
 }
-async function autoSaveIp(ipData) {
+async function autoSaveIp(ipData, deviceModel) {
   if (!ipData || ipData.error) return;
   try {
     const res = await fetchWithTimeout(SUPABASE_URL + '/rest/v1/visitors', 10000, {
@@ -947,7 +947,7 @@ async function autoSaveIp(ipData) {
       body: JSON.stringify({
         ip_address: ipData.headline,
         device_type: readDevice().headline,
-        device_model: await getDeviceModel(),
+        device_model: deviceModel,
         location_approx: ipData.location
       })
     });
@@ -959,17 +959,19 @@ async function autoSaveIp(ipData) {
 
 const gateScreen = document.getElementById('gateScreen');
 const gateEnterBtn = document.getElementById('gateEnterBtn');
-
 gateEnterBtn.addEventListener('click', async function () {
   gateEnterBtn.disabled = true;
 
+  gateScreen.classList.add('hidden');
+  document.body.classList.remove('gate-open');
+
   try {
     const ipData = await loadTool('ip');
-    await autoSaveIp(ipData);
+    const deviceModel = await getDeviceModel();
 
-    gateScreen.classList.add('hidden');
-    document.body.classList.remove('gate-open');
+    await autoSaveIp(ipData, deviceModel);
   } catch (error) {
+    console.error('Save error:', error);
     gateEnterBtn.disabled = false;
   }
 });
